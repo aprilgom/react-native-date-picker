@@ -5,6 +5,10 @@ describe('colorToHex', () => {
     expect(colorToHex('#ff00ff')).toEqual('#ff00ff')
   })
 
+  it('should not change 8 digit hex string ', () => {
+    expect(colorToHex('#ff00ff00')).toEqual('#ff00ff00')
+  })
+
   it('should extend 3 digit hex string to 6 digit ', () => {
     expect(colorToHex('#f0f')).toEqual('#ff00ff')
   })

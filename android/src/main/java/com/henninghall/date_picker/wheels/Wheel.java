@@ -61,7 +61,7 @@ public abstract class Wheel {
     }
 
 
-    private int getIndex() {
+    protected int getIndex() {
         return picker.getValue();
     }
 
@@ -99,7 +99,7 @@ public abstract class Wheel {
         return displayValues.toArray(new String[0]);
     }
 
-    private void init(){
+    protected void init(){
         picker.setMinValue(0);
         picker.setMaxValue(0);
         values = getValues();

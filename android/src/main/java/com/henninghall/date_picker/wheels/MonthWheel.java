@@ -36,6 +36,10 @@ public class MonthWheel extends Wheel
         return true;
     }
 
+    public int getSelectedMonth() {
+        return picker.getValue();
+    }
+
     @Override
     public String getFormatPattern() {
         return "LLLL";

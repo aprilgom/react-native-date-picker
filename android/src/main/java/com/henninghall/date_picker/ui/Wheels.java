@@ -121,6 +121,11 @@ public class Wheels {
         return getDateString(0);
     }
 
+    void refreshDateWheelForSelectedMonth() {
+        if (state.getMode() != Mode.date) return;
+        dateWheel.refreshForMonth(yearWheel.getSelectedYear(), monthWheel.getSelectedMonth());
+    }
+
     String getDisplayValue() {
         StringBuilder sb = new StringBuilder();
         for (Wheel wheel: getOrderedVisibleWheels()) {

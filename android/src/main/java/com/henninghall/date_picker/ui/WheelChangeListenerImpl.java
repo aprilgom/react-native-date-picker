@@ -40,6 +40,8 @@ public class WheelChangeListenerImpl implements WheelChangeListener {
     public void onChange(Wheel picker) {
         if(wheels.hasSpinningWheel()) return;
 
+        wheels.refreshDateWheelForSelectedMonth();
+
         if(!dateExists()){
             Calendar closestExistingDate = getClosestExistingDateInPast();
             if(closestExistingDate != null) {

@@ -54,6 +54,10 @@ public class YearWheel extends Wheel
         return state.getMinimumDate().get(Calendar.YEAR);
     }
 
+    public int getSelectedYear() {
+        return getStartYear() + picker.getValue();
+    }
+
     @Override
     public boolean visible() {
         return state.getMode() == Mode.date;
@@ -75,4 +79,3 @@ public class YearWheel extends Wheel
     }
 
 }
-

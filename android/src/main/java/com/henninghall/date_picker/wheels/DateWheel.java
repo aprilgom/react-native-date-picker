@@ -9,6 +9,8 @@ import com.henninghall.date_picker.pickers.Picker;
 
 public class DateWheel extends Wheel
 {
+    private int maxDate = 31;
+
     public DateWheel(final Picker picker, final State id) {
         super(picker, id);
     }
@@ -20,13 +22,32 @@ public class DateWheel extends Wheel
         ArrayList<String> values = new ArrayList<>();
         cal.set(Calendar.MONTH, 0);
         cal.set(Calendar.DATE, 1);
-        final int maxDate = 31;
         final int minDate = 1;
         for (int i = minDate; i <= maxDate; ++i) {
             values.add(getLocaleString(cal));
             cal.add(Calendar.DATE, 1);
         }
         return values;
+    }
+
+    public void refreshForMonth(int year, int month) {
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.YEAR, year);
+        cal.set(Calendar.MONTH, month);
+        int nextMaxDate = cal.getActualMaximum(Calendar.DATE);
+        if (nextMaxDate == maxDate) return;
+
+        int currentIndex = getIndex();
+        int targetIndex = Math.min(currentIndex, nextMaxDate - 1);
+        boolean shouldAnimate = targetIndex != currentIndex;
+
+        maxDate = nextMaxDate;
+        init();
+        if (shouldAnimate) {
+            picker.smoothScrollToValue(targetIndex);
+        } else {
+            picker.setValue(targetIndex);
+        }
     }
 
     @Override

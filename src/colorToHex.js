@@ -7,7 +7,7 @@ export function colorToHex(c) {
   if (c.includes('#')) {
     if (!isValidHex(c)) throw Error('Invalid color: ' + c)
     if (c.length === 4) return '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3]
-    if (c.length === 7) return c
+    if (c.length === 7 || c.length === 9) return c
   }
   const colorFromName = colorNameToHex(c)
   if (colorFromName) return colorFromName
@@ -16,7 +16,7 @@ export function colorToHex(c) {
 
 /** @param {string} color **/
 function isValidHex(color) {
-  return /^#([0-9A-Fa-f]{3}){1,2}$/i.test(color)
+  return /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$/i.test(color)
 }
 
 /** @param {string} rgb **/
